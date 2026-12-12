@@ -3,129 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz sobre Descarte Irregular</title>
+    <meta name="description" content="Quiz interativo e central de estudos sobre descarte irregular de resíduos, desenvolvido no programa Conecta.">
+    <title>Quiz: Descarte Irregular | Conecta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- NAVBAR HORIZONTAL -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a
+                href="https://instituto.cejam.org.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="navbar-logo"
+                aria-label="Ir para o site oficial do Instituto CEJAM"
+            >
+                <img src="imagens/institutocejam-logo.png" alt="Instituto CEJAM">
+            </a>
 
-<section>
+            <nav class="navbar-links" id="navbarLinks" aria-label="Navegação principal">
+                <a href="#QuizArea" class="nav-link ativo" data-section="QuizArea">Quiz</a>
+                <a href="#estudos" class="nav-link" data-section="estudos">Central de Estudos</a>
+                <a href="#sobre" class="nav-link" data-section="sobre">Sobre Nós</a>
 
-    <div id="telaInicial">
-        <h1>Quiz: Descarte Irregular</h1>
+                <a
+                    href="https://instituto.cejam.org.br"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-oficial btn-oficial-mobile"
+                >
+                    Site Oficial
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+            </nav>
 
-        <p>
-            Quiz elaborado por:
-            Miguel, Larissa, Victoria e Franciely
-        </p>
+            <div class="navbar-acoes">
+                <a
+                    href="https://instituto.cejam.org.br"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-oficial"
+                >
+                    Site Oficial
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
 
-        <button onclick="iniciarQuiz()">
-            Iniciar Quiz
-        </button>
-    </div>
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Abrir menu de navegação"
+                    aria-expanded="false"
+                    aria-controls="navbarLinks"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <div id="telaQuiz" style="display:none;">
+    <main>
+        <!-- QUIZ -->
+        <section id="QuizArea">
+            <!-- Tela Inicial -->
+            <div id="telaInicial" class="card-secao quiz-card">
+                <span class="secao-tag">Desafio Interativo · 10 Questões</span>
+                <h1>Quiz: Descarte Irregular</h1>
+                <p class="quiz-subtitulo">
+                    Teste seus conhecimentos sobre impactos ambientais, coleta especial e destinação correta de resíduos.
+                </p>
+                <p class="quiz-autores">
+                    Prática Social do <strong>CEJAM Conecta</strong>.
+                </p>
 
-        <div id="QuadroQuiz">
+                <div id="recordeInicial" class="recorde-badge" hidden></div>
 
-            <div id="contadorPergunta">
-                Pergunta 1 de 10
+                <div class="quiz-acoes-iniciais">
+                    <button type="button" id="btnIniciar" class="btn-primario">Iniciar Quiz</button>
+                    <a href="#estudos" class="btn-secundario">Estudar antes</a>
+                </div>
             </div>
 
-            <div id="cronometro">
-                Tempo: 0s
+            <!-- Tela de Perguntas -->
+            <div id="telaQuiz" class="card-secao quiz-card" style="display: none;">
+                <div id="QuadroQuiz">
+                    <span id="contadorPergunta">Pergunta 1 de 10</span>
+                    <span id="cronometro">Tempo: 0s</span>
+                </div>
+
+                <div id="barraContainer" aria-hidden="true">
+                    <div id="barraProgresso"></div>
+                </div>
+
+                <h2 id="pergunta"></h2>
+
+                <div id="alternativas"></div>
+
+                <div id="feedbackQuiz" class="feedback-box" role="status" aria-live="polite" hidden>
+                    <div class="feedback-conteudo">
+                        <strong id="feedbackStatus"></strong>
+                        <p id="feedbackTexto"></p>
+                    </div>
+                    <button type="button" id="btnProxima" class="btn-primario btn-compacto">
+                        Próxima pergunta →
+                    </button>
+                </div>
+
+                <p class="dica-teclado">Dica: use as teclas 1–4 para responder e Enter para avançar.</p>
             </div>
 
-        </div>
+            <!-- Tela Final -->
+            <div id="telaFinal" class="card-secao quiz-card quiz-card-final" style="display: none;">
+                <span id="badgeRecordeFinal" class="recorde-novo" hidden>🏆 Novo recorde pessoal!</span>
+                <h1>Quiz Finalizado!</h1>
 
-        <div id="barraContainer">
-            <div id="barraProgresso"></div>
-        </div>
+                <div class="resultado-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">Pontuação</span>
+                        <strong id="placarValor" class="stat-valor">0/10</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Aproveitamento</span>
+                        <strong id="aproveitamentoValor" class="stat-valor">0%</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Tempo</span>
+                        <strong id="tempoValor" class="stat-valor">0s</strong>
+                    </div>
+                </div>
 
-        <h2 id="pergunta"></h2>
+                <div id="relatorioErros"></div>
 
-        <div id="alternativas"></div>
+                <div class="quiz-acoes-iniciais">
+                    <button type="button" id="btnReiniciar" class="btn-primario">Bora tentar de novo?</button>
+                    <a href="#estudos" class="btn-secundario">Revisar na Central</a>
+                </div>
+            </div>
+        </section>
 
-    </div>
+        <!-- CENTRAL DE ESTUDOS -->
+        <section id="estudos">
+            <div class="card-secao estudos-box">
+                <div class="estudos-header">
+                    <span class="secao-tag">Material de Apoio · 11 Temas</span>
+                    <h2>Central de Estudos</h2>
+                    <p id="subtitulo">
+                        Navegue pelos temas ou pesquise uma palavra-chave (como dengue, ecoponto ou multa) para revisar antes do quiz.
+                    </p>
+                </div>
 
-    <div id="telaFinal" style="display:none;">
+                <div class="estudos-layout">
+                    <!-- Coluna esquerda: busca + lista dinâmica -->
+                    <div class="estudos-sidebar">
+                        <label for="buscaEstudos" class="sr-only">Buscar tema de estudo</label>
+                        <input
+                            type="search"
+                            id="buscaEstudos"
+                            class="busca-input"
+                            placeholder="Buscar tema ou palavra..."
+                            autocomplete="off"
+                        >
+                        <div id="estudosMenu" class="estudos-menu" role="tablist" aria-label="Temas de estudo"></div>
+                    </div>
 
-        <h1>Quiz Finalizado!</h1>
+                    <!-- Coluna direita: painel estruturado de leitura -->
+                    <div id="conteudoExtra" class="estudos-painel" role="tabpanel">
+                        <div class="painel-topo">
+                            <span id="temaBadge" class="tema-badge">Conceito</span>
+                            <span id="temaContador" class="tema-contador">Tema 1 de 11</span>
+                        </div>
 
-        <p id="resultado"></p>
+                        <div id="conteudoAnimado" class="painel-corpo">
+                            <h3 id="temaTitulo">Carregando...</h3>
 
-        <div id="relatorioErros"></div>
+                            <div class="bloco-info">
+                                <span class="bloco-label">O que é</span>
+                                <p id="temaConteudo"></p>
+                            </div>
 
-        <button onclick="reiniciarQuiz()">
-            Bora tentar de novo?
-        </button>
+                            <div class="bloco-info">
+                                <span class="bloco-label">Por que importa</span>
+                                <p id="temaImportancia"></p>
+                            </div>
 
-    </div>
+                            <div id="temaDestaque" class="painel-destaque">
+                                <span id="temaDestaqueLabel" class="destaque-label">Dado</span>
+                                <p id="temaDestaqueTexto"></p>
+                            </div>
+                        </div>
 
+                        <div class="painel-rodape">
+                            <button type="button" id="btnTemaAnterior" class="btn-nav-tema">
+                                ← Anterior
+                            </button>
+                            <button type="button" id="btnTemaProximo" class="btn-nav-tema">
+                                Próximo →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE NÓS -->
+        <section id="sobre">
+            <div class="card-secao sobre-box">
+                <span class="secao-tag">Educação &amp; Sustentabilidade</span>
+                <h2>Sobre Nós</h2>
+                <p class="sobre-descricao">
+                    Este projeto educativo faz parte da série interativa desenvolvida com os alunos do programa
+                    <strong>CEJAM Conecta</strong> para conscientizar sobre os impactos do descarte irregular e incentivar
+                    o cuidado com o meio ambiente e a saúde pública por meio da gamificação.
+                </p>
+
+                <div class="sobre-grid">
+                    <div class="sobre-item">
+                        <h3>Equipe do Projeto</h3>
+                        <p>Conteúdo elaborado pelos alunos Miguel Meira Guimarães, Larissa Suzarte de Jesus, Maria Victoria Silva e Franciely Gomes Sousa e com acompanhamento do professor <strong>Gabriel Vieira</strong>.</p>
+                    </div>
+                    <div class="sobre-item">
+                        <h3>Nosso Objetivo</h3>
+                        <p>Mostrar na prática como evitar o descarte irregular, usar ecopontos e destinar corretamente eletrônicos, óleo e medicamentos.</p>
+                    </div>
+                    <div class="sobre-item">
+                        <h3>Instituto CEJAM</h3>
+                        <p>Conheça os programas sociais, iniciativas educativas e formas de apoiar a instituição no portal oficial.</p>
+                    </div>
+                </div>
+
+                <a
+                    href="https://instituto.cejam.org.br"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-oficial"
+                >
+                    Acessar instituto.cejam.org.br
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- GSAP e ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
-</section>
-
-<section>
-
-    </div>
-<section id="estudos">
-
-    <h1>Central de Estudos</h1>
-
-    <p>
-        Role os conteúdos abaixo para aprender mais sobre os temas do quiz.
-    </p>
-
-    <div class="carrossel">
-
-        <div class="card" onclick="mostrarConteudo(0)">
-            "Descarte Irregular de residuos"
-        </div>
-
-	<div class="card" onclick="mostrarConteudo(1)">
-            "Como fazer o descarte"
-        </div>
-
-	<div class="card" onclick="mostrarConteudo(2)">
-            "O que e uma sequencia de descarte irregular"
-        </div>
-
-        <div class="card" onclick="mostrarConteudo(3)">
-            "Riscos"
-        </div>
-
-        <div class="card" onclick="mostrarConteudo(4)">
-            "Gestao de residuos"
-        </div>
-
-        <div class="card" onclick="mostrarConteudo(5)">
-            "Catadores"
-        </div>
-
-        <div class="card" onclick="mostrarConteudo(6)">
-            "Residuos eletronicos"
-        </div>
-
-        <div class="card" onclick="mostrarConteudo(7)">
-            "Coleta especial"
-        </div>
-
-        <div class="card" onclick="mostrarConteudo(8)">
-            "O que pode ser considerado descarte irregular"
-        </div>
-
-
-        <div class="card" onclick="mostrarConteudo(10)">
-            "Consequencias"
-        </div>
-       
-</div>
-
-    <div id="conteudoExtra">
-
-        <h2>Selecione um tema acima</h2>
-
-    </div>
-</section>
-
 </body>
 </html>
